@@ -1,0 +1,7 @@
+    #파일 안에 JSON 형식의 데이터를 작성하는 것.실제로 저장되는 내용은 다음과 같음
+    {
+        "_type": "prompt",
+        "template": "What is the capital of {country}",
+        "input_variables": ["country"]
+    }
+    

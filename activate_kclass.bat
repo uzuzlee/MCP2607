@@ -1,0 +1,1 @@
+call "\mcp 2607\LangWork\.venv\Scripts\activate.bat"
