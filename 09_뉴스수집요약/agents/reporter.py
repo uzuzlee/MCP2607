@@ -4,6 +4,7 @@ from langchain_core.messages import AIMessage
 from state import NewsState
 from config import Config
 #기존 데이터와 통계를 조합해 state.final_report에 최종 보고서 저장
+#nmd 파일 포멧에 결과물을 만들어낼 예정임
 class ReportGeneratorAgent:
     """최종 보고서를 생성하는 에이전트"""
 
