@@ -57,6 +57,8 @@ class NewsSummarizerAgent:
             return {**news_item, "ai_summary": content}  # 오류시 원본 사용
 
 
+
+# collect_rss()와 마찬가지로 LangGraph의 노드로 사용할 수 있는 함수
     async def summarize_news(self, state: NewsState) -> NewsState:  # 그래프에서 노드로 사용할 함수
         """모든 뉴스를 비동기로 요약"""
 
@@ -64,7 +66,7 @@ class NewsSummarizerAgent:
 
         batch_size = Config.BATCH_SIZE
         summarized_news = []
-        raw_news = state.raw_news
+        raw_news = state.raw_news #RSS 수집 에이전트가 수집해서 State에 저장해 놓은 뉴스 목록을 가져옴
         total_news = len(raw_news)
 
         # 배치단위 순차 처리로 API 부하 분산.
@@ -82,7 +84,7 @@ class NewsSummarizerAgent:
             total_batches = (total_news + batch_size - 1) // batch_size # 전체 batch 개수
             print(f"   배치 {batch_num}/{total_batches} 처리 중...")
 
-            tasks = [self.summarize_single_news(news) for news in batch]
+            tasks = [self.summarize_single_news(news) for news in batch] #배치 안의 뉴스들을 비동기로 요약하기
             batch_results = await asyncio.gather(*tasks)
             summarized_news.extend(batch_results)
 

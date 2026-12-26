@@ -1,3 +1,5 @@
+#요약된 뉴스를 주제별로 분류하고 정리하는 것
+
 import asyncio
 from typing import Dict, Any, Tuple
 from collections import defaultdict
@@ -14,12 +16,12 @@ class NewsOrganizerAgent:
     def __init__(self, llm: ChatOpenAI):
         self.name = "News Organizer"
         self.llm = llm
-        self.categories = Config.NEWS_CATEGORIES
+        self.categories = Config.NEWS_CATEGORIES #Config 파일를 참조함
 
         system_prompt = f"""
             당신은 뉴스 분류 전문가입니다.
             주어진 뉴스를 다음 카테고리 중 하나로 정확히 분류해주세요:
-            {", ".join(Config.NEWS_CATEGORIES)}
+            {", ".join(Config.NEWS_CATEGORIES)} 
             
             반드시 위 카테고리 중 하나만 선택하고, 카테고리 값만 반환하세요.
         """

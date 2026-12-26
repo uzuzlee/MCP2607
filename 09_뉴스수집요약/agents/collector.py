@@ -29,7 +29,10 @@ KOREA_PARAMS = "&hl=ko&gl=KR&ceid=KR:ko"
 
 
 class RSSCollectorAgent:
-    """RSS 피드를 수집하는 에이전트"""
+    """RSS 피드를 수집하는 에이전트,- Google News RSS 가져오기
+    - 실제 뉴스 URL 찾기
+    - 기사 본문 추출하기
+    - 수집한 뉴스 저장하기"""
 
     def __init__(self):
         self.name = "RSS Collector"
@@ -44,6 +47,7 @@ class RSSCollectorAgent:
         # XML 형식의 RSS 피드를 파싱하여 파이썬 객체로 변환해줍니다. 
         # feedparser가 없다면 httpx를 사용하여 XML을 가져오고, 다시 파싱하는 과정을 거쳐야 하는데 이를 단순하게 해줍니다.
         self.feed = feedparser.parse(self.rss_url)
+        #XML을 파싱해서 뉴스 제목과 구글 뉴스 URL 등을 쉽게 가져올 수 있게 해줌
 
     async def extract_article_url(self, google_news_url: str) -> Optional[str]:  # 실제 기사 URL 리턴
         """
@@ -63,7 +67,9 @@ class RSSCollectorAgent:
 
                 # 구글 내부 API 요청 payload 구성
                 raw_data = data_element.get("data-p")
+                # JSON 문자열을 Python 객체로 변환
                 json_data = json.loads(raw_data.replace("%.@.", '["garturlreq",'))
+                # 다시 JSON 문자열로 만들어 API 요청에 넣음
                 payload = {
                     "f.req": json.dumps(
                         [
@@ -95,6 +101,9 @@ class RSSCollectorAgent:
             except Exception:
                 return None
 
+                # 구글 뉴스 페이지에서 가져온 JSON 형태의 데이터를 가공하고,
+                #  다시 JSON 문자열로 만들어서 API 요청에 넣는 과정
+
     @staticmethod
     def extract_chosun_content(html_content):
         """조선일보 기사 내용을 특별 처리"""
@@ -119,6 +128,8 @@ class RSSCollectorAgent:
                 pass
 
         return ""
+
+    ##  실제 url 얻음
 
     async def parse_entry(self, entry) -> dict[str, Optional[str]]:
         """RSS 피드 항목을 파싱합니다"""
@@ -159,7 +170,10 @@ class RSSCollectorAgent:
             "content": content or "",
         }
 
-    async def collect_rss(self, state: NewsState) -> NewsState:  # 나중에 workflow 의 node 로 사용될거다.
+    async def collect_rss(self, state: NewsState) -> NewsState:  
+        # 나중에 workflow 의 node 로 사용될거다.
+        # 이 함수는 LangGraph의 노드(Node)로 사용할 수 있도록 작성된 함수
+        # state는 newsstate라는 객체를 받는 매개변수
         """RSS 피드를 수집하고 상태를 업데이트 한다"""
         print(f"\n[{self.name}] 🟠 RSS 피드 수집 시작 ")
 
@@ -185,4 +199,4 @@ class RSSCollectorAgent:
             print(f"💢 RSS 피드 수집 중 오류 발생: {e}")
             state.error_log.append(f"RSSCollectorAgent: {str(e)}")
 
-        return state
+        return state 

@@ -1,6 +1,10 @@
 # typing.Annotated는 파이썬 타입 힌트에 ‘추가 메타데이터’를 붙일 수 있게 해주는 기능
 #   x: Annotated[int, "positive"] = 10
 #   타입 자체에 영향을 주지 않지만, 프레임워크나 툴이 이 정보를 읽어 활용할 수 있습니다.
+
+## 1. BaseModel은 Pydantic에서 제공하며, 데이터의 구조와 유효성을 관리하는 역할을 한다.
+## 2. Annotated[list[BaseMessage], add_messages]는 메시지 리스트에 LangGraph의 리듀서인 add_messages를 연결한다.
+## 3. 나머지 필드들은 뉴스 수집 → 요약 → 분류 → 리포트 생성 과정에서 각 단계의 결과를 저장하기 위한 공간이다.
 from typing import Annotated, Any
 from pydantic import BaseModel, ConfigDict
 from langchain_core.messages import BaseMessage

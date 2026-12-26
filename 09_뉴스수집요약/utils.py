@@ -1,3 +1,11 @@
+#데이터 전처리 유틸리티 함수 3개를 정의한 코드
+
+# 이번 코드는 수집한 뉴스 데이터를 깔끔하게 정리하는 역할
+
+#1. clean_html() : HTML 태그 제거
+#2. truncate_text() : 긴 뉴스 내용 자르기
+#3. convert_gmt_to_kst() : GMT 시간을 한국 시간으로 변환하기
+
 from datetime import datetime, timedelta
 import re
 
